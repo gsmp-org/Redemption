@@ -1,0 +1,129 @@
+# =====================================================================================
+#  REDEMPTION - konfiguracja systemu żyć i kar
+#  Teksty komunikatów znajdują się w pliku messages.yml (obsługa kodów & i -> kolorów).
+#  Po zmianie większości wartości użyj: /livesadmin reload
+#  (zmiana sekcji "storage" wymaga restartu serwera).
+#
+#  Lokalizacje zapisywane są jako: świat + współrzędne x/y/z + yaw/pitch.
+#  Przykładowe współrzędne poniżej są PLACEHOLDEREM - ustaw własne komendami
+#  /livesadmin setjailspawn oraz /livesadmin setgulag <pos1|pos2|spawn1|spawn2>.
+# =====================================================================================
+
+storage:
+  # Typ bazy danych: sqlite (plik lokalny) lub mysql (zalecane przy kilku serwerach)
+  type: sqlite
+  sqlite:
+    # Ścieżka względem folderu pluginu
+    file: data/redemption.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: redemption
+    username: redemption
+    password: "change-me"
+    # Dodatkowe parametry JDBC, np. "useSSL=false&serverTimezone=UTC"
+    params: "useSSL=false&allowPublicKeyRetrieval=true&characterEncoding=utf8"
+  # Maksymalna liczba połączeń w puli HikariCP (dla MySQL)
+  pool-size: 6
+  # Czas oczekiwania na połączenie z puli (ms)
+  connection-timeout-ms: 5000
+
+lives:
+  # Liczba żyć nowego gracza
+  starting: 3
+  # Limit maksymalny żyć (nie można przekroczyć go przez zabójstwa ani API)
+  max: 3
+  # Ile żyć traci gracz po śmierci
+  death-penalty: 1
+  # Ile żyć zyskuje zabójca (gracz) po PvP - nie przekroczy limitu "max"
+  pvp-kill-reward: 1
+  # Ile żyć otrzymuje gracz po odbyciu kary w więzieniu, wygranym Gułagu lub wykupie
+  release-lives: 1
+  # Co ile sekund dane z pamięci są zapisywane do bazy (asynchronicznie)
+  autosave-seconds: 60
+
+economy:
+  # Wykup powrotu za walutę (wymaga Vault + ekonomii, np. EssentialsX / CMI)
+  enabled: true
+  # Koszt wykupu w G$ (pobierany atomowo przez Vault API)
+  buyout-cost: 10000.0
+  # Nazwa waluty używana w komunikatach awaryjnych (gdy ekonomia nie formatuje kwot)
+  currency: "G$"
+
+jail:
+  # Strefa AFK / więzienie - gracz z 0 życiami, który wybrał tę ścieżkę
+  enabled: true
+  # Wymagany czas przebywania online w strefie (sekundy). 3600 = 1 godzina
+  duration-seconds: 3600
+  # Promień strefy (w płaszczyźnie X/Z) wokół spawnu więzienia - gracz nie może go opuścić
+  zone-radius: 30.0
+  # Punkt, w którym pojawiają się gracze z 0 życiami i w którym odbywają karę
+  # Ustaw: /livesadmin setjailspawn (stoisz w miejscu spawnu)
+  spawn:
+    world: world
+    x: 0.5
+    y: 65.0
+    z: 0.5
+    yaw: 0.0
+    pitch: 0.0
+  # Miejsce powrotu do gry po odbyciu kary / wykupie / wygranym Gułagu.
+  # Pozostaw pusty blok (usuń klucze), aby wrócić na spawn świata gracza.
+  release:
+    world: world
+    x: 0.5
+    y: 65.0
+    z: 10.0
+    yaw: 0.0
+    pitch: 0.0
+
+arena:
+  # Gułag - automatyczne pojedynki 1v1 dla graczy z 0 życiami
+  enabled: true
+  # Czas odliczania przed startem walki (sekundy)
+  countdown-seconds: 5
+  # Maksymalny czas walki; po jego upływie pojedynek kończy się remisem
+  max-fight-seconds: 300
+  # Narożniki areny (prostopadłościan) - gracze nie mogą jej opuścić podczas walki
+  # Ustaw: /livesadmin setgulag pos1 oraz /livesadmin setgulag pos2 (stojąc w narożnikach)
+  pos1:
+    world: world
+    x: 100.0
+    y: 60.0
+    z: 100.0
+    yaw: 0.0
+    pitch: 0.0
+  pos2:
+    world: world
+    x: 130.0
+    y: 80.0
+    z: 130.0
+    yaw: 0.0
+    pitch: 0.0
+  # Punkty startowe obu zawodników
+  # Ustaw: /livesadmin setgulag spawn1 oraz /livesadmin setgulag spawn2
+  spawn1:
+    world: world
+    x: 105.5
+    y: 61.0
+    z: 115.5
+    yaw: 90.0
+    pitch: 0.0
+  spawn2:
+    world: world
+    x: 125.5
+    y: 61.0
+    z: 115.5
+    yaw: -90.0
+    pitch: 0.0
+
+# Komendy dozwolone graczom w strefie kary i na Gułagu (bez "/", małymi literami).
+# Wszystkie inne komendy są blokowane, aby gracz nie uciekł z kary (np. przez /spawn lub /tp).
+allowed-commands:
+  - zycia
+  - wykup
+  - gulag
+  - livesadmin
+  - help
+  - msg
+  - tell
+  - r

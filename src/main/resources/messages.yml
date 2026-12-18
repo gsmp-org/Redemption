@@ -1,0 +1,97 @@
+# =====================================================================================
+#  REDEMPTION - komunikaty
+#  Kody kolorów: & + znak (np. &c = czerwony, &a = zielony, &l = pogrubienie).
+#  Symbole w nawiasach {klamrowych} są podstawiane automatycznie - nie usuwaj ich.
+# =====================================================================================
+
+prefix: "&8[&cRedemption&8] &7"
+
+general:
+  player-only: "&cTa komenda działa tylko dla graczy."
+  no-permission: "&cNie masz uprawnień do tej komendy."
+  unknown-player: "&cNie znaleziono gracza &e{player}&c."
+  data-loading: "&eTwoje dane są jeszcze ładowane, spróbuj za chwilę."
+  load-failed: "&cNie udało się wczytać Twoich danych. Połącz się ponownie."
+  db-error: "&cWystąpił błąd bazy danych. Spróbuj ponownie."
+
+restriction:
+  action: "&cW strefie kary nie możesz tego zrobić."
+  zone: "&cNie możesz opuścić strefy kary!"
+  command: "&cTa komenda jest niedostępna w strefie kary."
+  attack: "&cMożesz walczyć wyłącznie z przeciwnikiem na Gułagu."
+  teleport: "&cNie możesz się teleportować w strefie kary."
+  arena-bounds: "&cNie możesz opuścić areny Gułagu!"
+  frozen: "&eWalka jeszcze się nie zaczęła - czekaj na odliczanie."
+
+status:
+  ALIVE: "&aW grze"
+  ELIMINATED: "&4Wyeliminowany"
+  JAIL: "&6W więzieniu"
+
+zycia:
+  usage: "&7Użycie: &e/zycia &7lub &e/zycia wiezienie"
+  status: "&7Twoje życia: &c{lives}&7/&a{max}&7. Stan: {status}"
+  jail-remaining: "&7Pozostało w więzieniu: &e{remaining}"
+
+lives:
+  lost: "&cStraciłeś życie. Pozostało: &e{lives}"
+  gained: "&aZyskałeś życie. Obecnie: &e{lives}"
+  revived: "&aOdzyskujesz życie! Obecnie: &e{lives}"
+  eliminated: "&4&lZostałeś wyeliminowany! &cWybierz ścieżkę odkupienia:"
+  choose-path: "&7Dostępne ścieżki:"
+  admin-set: "&aUstawiono życia gracza &e{player}&a na &e{lives}&a."
+  admin-get: "&7Gracz &e{player}&7: &c{lives}&7/&a{max}&7 żyć, stan: {status}"
+
+paths:
+  jail: "&6[ Więzienie 1h ]"
+  jail-hover: "&7Odbądź karę online w strefie AFK przez 1 godzinę."
+  buyout: "&a[ Wykup {cost} ]"
+  buyout-hover: "&7Natychmiast odzyskaj 1 życie i wyjdź ze strefy kary."
+  gulag: "&c[ Gułag 1v1 ]"
+  gulag-hover: "&7Walcz w kolejce 1v1 - wygrana przywraca 1 życie."
+
+jail:
+  disabled: "&cStrefa więzienia jest wyłączona w konfiguracji."
+  no-spawn: "&cStrefa więzienia nie została jeszcze skonfigurowana przez administrację."
+  not-eligible: "&cW tym stanie nie możesz rozpocząć odbywania kary."
+  started: "&eRozpoczynasz karę w strefie AFK. Pozostało: &c{remaining}&e. Nie opuszczaj strefy!"
+  actionbar: "&6Więzienie: &e{remaining} &7pozostało"
+  left-zone: "&cNie możesz opuścić strefy kary!"
+
+buyout:
+  disabled: "&cWykup jest wyłączony w konfiguracji."
+  economy-missing: "&cSystem ekonomii jest niedostępny. Skontaktuj się z administracją."
+  not-eligible: "&cWykup jest dostępny tylko dla graczy bez żyć."
+  in-progress: "&eTwoja transakcja jest już przetwarzana."
+  in-arena: "&cNie możesz się wykupić w trakcie walki na Gułagu."
+  insufficient: "&cNie masz wystarczających środków. Koszt wykupu: &e{cost}"
+  paid: "&aZapłacono &e{cost}&a. Wracasz do gry!"
+  refunded: "&eStan konta został zmieniony w trakcie transakcji - &e{cost}&e zwrócono."
+
+gulag:
+  disabled: "&cGułag jest wyłączony w konfiguracji."
+  not-configured: "&cArena Gułagu nie jest jeszcze skonfigurowana."
+  not-eligible: "&cDo Gułagu mogą dołączyć wyłącznie gracze bez żyć."
+  already-queued: "&eJesteś już w kolejce Gułagu."
+  in-match: "&cJesteś w trakcie walki."
+  joined: "&aDołączyłeś do kolejki Gułagu. Pozycja: &e{position}"
+  left: "&7Opuściłeś kolejkę Gułagu."
+  not-in-queue: "&cNie jesteś w kolejce Gułagu."
+  status-queue: "&7W kolejce: pozycja &e{position}&7 z &e{size}"
+  status-idle: "&7Nie jesteś w kolejce. Dołącz komendą &e/gulag dolacz"
+  match-found: "&6Znaleziono przeciwnika: &e{opponent}&6. Start za &e{seconds}s&6!"
+  fight-start: "&c&lWALKA! &7Pokonaj przeciwnika!"
+  won: "&a&lWYGRAŁEŚ GUŁAG! &7Wracasz do gry."
+  lost: "&cPrzegrałeś Gułag. Możesz ponownie dołączyć komendą &e/gulag dolacz"
+  draw: "&eCzas walki minął - remis. Wracasz do strefy kary."
+  usage: "&7Użycie: &e/gulag [dolacz|opusc|status]"
+
+admin:
+  usage: "&7Użycie: &e/livesadmin set <gracz> <ilość> &7| &e/livesadmin get <gracz> &7| &e/livesadmin setjailspawn &7| &e/livesadmin setgulag <pos1|pos2|spawn1|spawn2> &7| &e/livesadmin reload"
+  bad-number: "&cPodaj poprawną liczbę całkowitą."
+  bad-point: "&cNieprawidłowy punkt. Dostępne: &epos1, pos2, spawn1, spawn2"
+  set: "&aUstawiono życia gracza &e{player}&a na &e{lives}&a."
+  get: "&7Gracz &e{player}&7: &c{lives}&7/&a{max}&7 żyć, stan: {status}"
+  setjailspawn: "&aZapisano spawn strefy więzienia w config.yml."
+  setgulag: "&aZapisano punkt &e{point}&a areny Gułagu."
+  reload: "&aKonfiguracja i komunikaty zostały przeładowane."

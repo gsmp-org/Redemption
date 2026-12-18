@@ -1,0 +1,37 @@
+name: Redemption
+version: ${project.version}
+main: pl.gsmp.redemption.RedemptionPlugin
+api-version: '26.2'
+description: System żyć i kar z ścieżkami odkupienia (więzienie, wykup G$, Gułag 1v1).
+authors: [GSMP]
+website: https://github.com/gsmp-org/Redemption
+folia-supported: true
+softdepend: [Vault]
+
+commands:
+  zycia:
+    description: Status żyć oraz wybór ścieżki odkupienia.
+    usage: /zycia [wiezienie]
+    aliases: [lives, zycie]
+    permission: redemption.use
+  wykup:
+    description: Wykup powrót do gry za G$.
+    usage: /wykup
+    permission: redemption.use
+  gulag:
+    description: Kolejka i walki Gułagu 1v1.
+    usage: /gulag [dolacz|opusc|status]
+    permission: redemption.use
+  livesadmin:
+    description: Administracja systemem żyć.
+    usage: /livesadmin <set|get|setjailspawn|setgulag|reload> [argumenty]
+    aliases: [ladmin]
+    permission: redemption.admin
+
+permissions:
+  redemption.use:
+    description: Dostęp do komend gracza.
+    default: true
+  redemption.admin:
+    description: Dostęp do komend administracyjnych.
+    default: op

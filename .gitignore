@@ -1,0 +1,21 @@
+# Maven
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+.project
+.classpath
+.settings/
+
+# Dane lokalne serwera testowego
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# System
+.DS_Store
+Thumbs.db
