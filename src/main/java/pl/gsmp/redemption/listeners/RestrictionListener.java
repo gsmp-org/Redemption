@@ -37,10 +37,12 @@ public final class RestrictionListener implements Listener {
         this.plugin = plugin;
     }
 
-    /** Gracz w karze lub w trakcie meczu. */
+    /**
+     * Gracz w karze. Uczestnicy Gułagu zawsze mają status kary (zmiana na ALIVE kończy mecz),
+     * więc nie trzeba odpytywać areny - to zdarzenie idzie na gorącej ścieżce każdego gracza.
+     */
     private boolean restricted(Player player) {
-        UUID id = player.getUniqueId();
-        return plugin.lives().isRestricted(id) || plugin.arena().isInMatch(id);
+        return plugin.lives().isRestricted(player.getUniqueId());
     }
 
     private boolean deny(Player player, Cancellable event) {

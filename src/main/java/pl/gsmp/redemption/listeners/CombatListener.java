@@ -48,9 +48,11 @@ public final class CombatListener implements Listener {
             return;
         }
 
-        // 2) Ofiara na arenie: tylko przeciwnik z meczu może zadać obrażenia od bytu.
+        // 2) Ofiara na arenie: tylko przeciwnik z meczu, i dopiero po zakończeniu odliczania.
         if (plugin.arena().isInMatch(victim.getUniqueId())) {
-            if (byEntity && !isOpponentHit(attacker, victim)) {
+            boolean countdown = plugin.arena().isFrozen(victim.getUniqueId())
+                    || (attacker != null && plugin.arena().isFrozen(attacker.getUniqueId()));
+            if (countdown || (byEntity && !isOpponentHit(attacker, victim))) {
                 event.setCancelled(true);
             }
             return;
@@ -60,9 +62,9 @@ public final class CombatListener implements Listener {
         event.setCancelled(true);
     }
 
+    /** Uczestnicy Gułagu mają status kary, więc wystarczy sprawdzić stan kary (bez blokady areny). */
     private boolean restricted(Player player) {
-        UUID id = player.getUniqueId();
-        return plugin.lives().isRestricted(id) || plugin.arena().isInMatch(id);
+        return plugin.lives().isRestricted(player.getUniqueId());
     }
 
     /** Czy atak jest wymianą ciosów między dwoma zawodnikami tego samego meczu. */

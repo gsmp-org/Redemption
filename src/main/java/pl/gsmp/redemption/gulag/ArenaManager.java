@@ -13,6 +13,7 @@ import pl.gsmp.redemption.lives.PlayerStatus;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -168,7 +169,7 @@ public final class ArenaManager {
 
     /** Zamknięcie pluginu: wszystkie mecze kończą się remisem, a kolejka jest czyszczona. */
     public synchronized void shutdown() {
-        for (Match match : new java.util.ArrayList<>(matches.values())) {
+        for (Match match : List.copyOf(matches.values())) {
             finish(match, null, null);
         }
         queue.clear();
